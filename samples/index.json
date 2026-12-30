@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "samples": [
+    {
+      "file": "valid/minimal.mixtape",
+      "about": "Only the required fields",
+      "schema": true,
+      "expect": {
+        "id": "2026-04-24-old-april",
+        "mode": "cassette",
+        "tracks": 1,
+        "notes": null
+      }
+    },
+    {
+      "file": "valid/everything.mixtape",
+      "about": "Every optional field, with tape and track notes",
+      "schema": true,
+      "expect": {
+        "id": "7c1f0a52-3a0e-4f0e-9d53-5b1f6f0f2a11",
+        "tracks": 3,
+        "notes": "Play it *loud*, and all the way through.\n",
+        "track_notes": [
+          "The first song we danced to.\n",
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "file": "valid/older-notes.mixtape",
+      "about": "Liner notes in notes/mixtape.md with no notes field",
+      "schema": true,
+      "expect": {
+        "notes": "Written before the notes field existed.\n"
+      }
+    },
+    {
+      "file": "valid/vinyl.mixtape",
+      "about": "Vinyl mode",
+      "schema": true,
+      "expect": {
+        "mode": "vinyl"
+      }
+    },
+    {
+      "file": "valid/cd-no-skip.mixtape",
+      "about": "CD mode with skipping turned off for the whole tape",
+      "schema": true,
+      "expect": {
+        "mode": "cd",
+        "no_skip": true
+      }
+    },
+    {
+      "file": "valid/cd-no-skip-track.mixtape",
+      "about": "CD mode with skipping turned off for track 2 only",
+      "schema": true,
+      "expect": {
+        "mode": "cd",
+        "no_skip": false
+      }
+    },
+    {
+      "file": "valid/unknown-mode.mixtape",
+      "about": "A playback mode this version does not define plays as a cassette",
+      "schema": false,
+      "expect": {
+        "mode": "cassette"
+      }
+    },
+    {
+      "file": "valid/unknown-fields.mixtape",
+      "about": "Unknown fields and an unlisted file are ignored",
+      "schema": true,
+      "expect": {
+        "tracks": 3
+      }
+    },
+    {
+      "file": "valid/note-missing.mixtape",
+      "about": "A note that is not in the archive is skipped",
+      "schema": true,
+      "expect": {
+        "notes": null
+      }
+    },
+    {
+      "file": "valid/non-latin-title.mixtape",
+      "about": "The fallback identity of a title with no Latin letters is the date and a hyphen",
+      "schema": true,
+      "expect": {
+        "id": "2026-04-24-",
+        "title": "春のうた"
+      }
+    },
+    {
+      "file": "valid/fifteen-tracks.mixtape",
+      "about": "There is no track limit",
+      "schema": true,
+      "expect": {
+        "tracks": 15
+      }
+    },
+    {
+      "file": "valid/png-deflated.mixtape",
+      "about": "A PNG cover, and every entry compressed",
+      "schema": true,
+      "expect": {
+        "tracks": 1
+      }
+    },
+    {
+      "file": "invalid/not-a-zip.mixtape",
+      "about": "Not a ZIP archive",
+      "refuse": "not_an_archive"
+    },
+    {
+      "file": "invalid/no-manifest.mixtape",
+      "about": "No manifest.json",
+      "refuse": "manifest_missing"
+    },
+    {
+      "file": "invalid/bad-json.mixtape",
+      "about": "The manifest is cut short",
+      "refuse": "manifest_invalid"
+    },
+    {
+      "file": "invalid/wrong-format.mixtape",
+      "about": "format is not mixtape",
+      "refuse": "wrong_format",
+      "schema": false
+    },
+    {
+      "file": "invalid/future-version.mixtape",
+      "about": "version 2",
+      "refuse": "unsupported_version",
+      "schema": false
+    },
+    {
+      "file": "invalid/no-title.mixtape",
+      "about": "A required field is missing",
+      "refuse": "manifest_invalid",
+      "schema": false
+    },
+    {
+      "file": "invalid/no-tracks.mixtape",
+      "about": "An empty track list",
+      "refuse": "no_tracks",
+      "schema": false
+    },
+    {
+      "file": "invalid/no-cover.mixtape",
+      "about": "The cover is not in the archive",
+      "refuse": "cover_missing",
+      "schema": true
+    },
+    {
+      "file": "invalid/track-missing.mixtape",
+      "about": "A track is not in the archive",
+      "refuse": "track_missing",
+      "schema": true
+    },
+    {
+      "file": "invalid/path-parent.mixtape",
+      "about": "A track path that climbs out of the folder",
+      "refuse": "unsafe_path",
+      "schema": false
+    },
+    {
+      "file": "invalid/path-absolute.mixtape",
+      "about": "An absolute track path",
+      "refuse": "unsafe_path",
+      "schema": false
+    },
+    {
+      "file": "invalid/path-backslash.mixtape",
+      "about": "A track path with backslashes",
+      "refuse": "unsafe_path",
+      "schema": false
+    },
+    {
+      "file": "invalid/date-as-path.mixtape",
+      "about": "created climbs out of the folder",
+      "refuse": "manifest_invalid",
+      "schema": false
+    },
+    {
+      "file": "invalid/id-as-path.mixtape",
+      "about": "id climbs out of the folder",
+      "refuse": "manifest_invalid",
+      "schema": false
+    }
+  ]
+}
